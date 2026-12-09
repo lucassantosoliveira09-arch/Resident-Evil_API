@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d0d">
+  <title>Umbrella Archives | Biohazard Database</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <div class="umbrella-symbol">U</div>
+      <div>
+        <strong>UMBRELLA</strong>
+        <span>ARCHIVES DIVISION</span>
+      </div>
+    </a>
+
+    <nav class="top-nav">
+      <a href="#database">DATABASE</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+
+    <div class="access-status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> UMBRELLA CORPORATION // R&D DEPARTMENT</div>
+        <h1>THE BIOHAZARD<br><span>DATABASE</span></h1>
+        <p>Classified records, biological experiments, personnel files and historical data from the Resident Evil universe.</p>
+        <a class="hero-button" href="#database">ACCESS DATABASE <span>↗</span></a>
+      </div>
+
+      <div class="hero-side">
+        <div class="classified-stamp">CLASSIFIED</div>
+        <div class="hero-coordinates">RACCOON CITY<br>39°16' N / 84°27' W</div>
+        <div class="hero-code">UAC-1998-09</div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>EST. 1968</span>
+        <span>PROTECTING YOUR FUTURE</span>
+        <span>UMBRELLA CORPORATION</span>
+      </div>
+    </section>
+
+    <section class="database-section" id="database">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span></span> CENTRAL INFORMATION SYSTEM</div>
+          <h2>DATABASE <span>ACCESS</span></h2>
+        </div>
+        <div class="database-id">TERMINAL ID: UMB-042</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">DATABASE</span>
+          <strong>RE</strong>
+          <span class="stat-description">UNIVERSE RECORDS</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">CLASSIFICATION</span>
+          <strong>06</strong>
+          <span class="stat-description">DATA CATEGORIES</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ACCESS LEVEL</span>
+          <strong>03</strong>
+          <span class="stat-description">AUTHORIZED PERSONNEL</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">CONNECTION</span>
+          <strong class="online-text">ACTIVE</strong>
+          <span class="stat-description">WIKI API CONNECTION</span>
+        </div>
+      </div>
+
+      <div class="database-toolbar">
+        <div class="toolbar-title">
+          <span class="red-square"></span>
+          <span>ARCHIVE EXPLORER</span>
+        </div>
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search records, names, experiments...">
+          <kbd>ENTER</kbd>
+        </div>
+      </div>
+
+      <div class="category-list" id="categoryList">
+        <button class="category-button active" data-category="all">ALL RECORDS</button>
+        <button class="category-button" data-category="characters">PERSONNEL</button>
+        <button class="category-button" data-category="creatures">BIO-WEAPONS</button>
+        <button class="category-button" data-category="games">GAMES</button>
+        <button class="category-button" data-category="viruses">VIRUSES</button>
+        <button class="category-button" data-category="organizations">ORGANIZATIONS</button>
+        <button class="category-button" data-category="locations">LOCATIONS</button>
+      </div>
+
+      <div class="results-heading">
+        <div>
+          <span class="red-square"></span>
+          <strong id="resultsTitle">ALL ARCHIVE RECORDS</strong>
+        </div>
+        <span id="resultCount">SEARCHING DATABASE...</span>
+      </div>
+
+      <div id="status" class="status-message">
+        <span class="loader"></span>
+        CONNECTING TO UMBRELLA DATABASE...
+      </div>
+
+      <div class="records-grid" id="recordsGrid"></div>
+
+      <button id="loadMore" class="load-more" hidden>LOAD MORE RECORDS <span>↓</span></button>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-mark">U</div>
+      <div>
+        <div class="eyebrow"><span></span> INTERNAL DOCUMENTATION</div>
+        <h2>INFORMATION IS<br><span>POWER.</span></h2>
+        <p>Umbrella Archives is an independent fan-made database interface dedicated to the Resident Evil universe. Information is retrieved from the Resident Evil Wiki.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">UMBRELLA <span>CORPORATION</span></div>
+    <span>© UMBRELLA ARCHIVES — FAN PROJECT</span>
+    <span>ALL RIGHTS RESERVED TO THEIR RESPECTIVE OWNERS</span>
+  </footer>
+
+  <div class="modal" id="recordModal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel">
+      <button class="modal-close" id="closeModal">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+</body>
+</html>
